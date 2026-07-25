@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Edit Project | Seeb Admin</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 font-sans p-10">
+    <div class="max-w-2xl mx-auto bg-white rounded-xl shadow-md p-8 border border-gray-200">
+        <div class="flex justify-between items-center mb-6">
+            <h1 class="text-2xl font-bold text-slate-800">Edit Project: {{ project.name }}</h1>
+            <a href="/admin" class="text-gray-500 hover:text-blue-600 font-medium">&larr; Back to Admin</a>
+        </div>
+        
+        <form action="/admin/edit-project/{{ project.id }}" method="POST" enctype="multipart/form-data" class="space-y-4">
+            <div>
+                <label class="block text-sm font-medium text-gray-700">Project Name</label>
+                <input type="text" name="name" value="{{ project.name }}" required class="w-full border border-gray-300 rounded-md px-4 py-2">
+            </div>
+            
+            <div>
+                <label class="block text-sm font-medium text-gray-700">Property Type</label>
+                <select name="project_type" class="w-full border border-gray-300 rounded-md px-4 py-2 bg-white">
+                    <option value="Residential Complex" {% if project.project_type == 'Residential Complex' %}selected{% endif %}>Residential Complex</option>
+                    <option value="Commercial Plaza" {% if project.project_type == 'Commercial Plaza' %}selected{% endif %}>Commercial Plaza</option>
+                    <option value="Luxury Villas" {% if project.project_type == 'Luxury Villas' %}selected{% endif %}>Luxury Villas</option>
+                </select>
+            </div>
+
+            <div class="grid grid-cols-2 gap-4">
+                <div>
+                    <label class="block text-sm font-medium text-gray-700">Progress (%)</label>
+                    <input type="number" name="progress_percentage" value="{{ project.progress_percentage }}" class="w-full border border-gray-300 rounded-md px-4 py-2">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700">Target</label>
+                    <input type="text" name="completion_target" value="{{ project.completion_target }}" class="w-full border border-gray-300 rounded-md px-4 py-2">
+                </div>
+            </div>
+
+            <div class="border-t border-gray-200 pt-6 mt-6 space-y-4">
+                <p class="text-xs text-gray-500 font-bold uppercase mb-2">Image Updates (Leave blank to keep existing photos)</p>
+                
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Update Main Cover Image</label>
+                    <input type="file" name="image" accept="image/*" class="w-full text-sm">
+                </div>
+                
+                <div class="p-4 border border-yellow-200 bg-yellow-50 rounded-md mt-4">
+                    <label class="block text-sm font-bold text-slate-800 mb-1">Overwrite Entire Photo Gallery</label>
+                    <p class="text-xs text-gray-600 mb-3">WARNING: Uploading files here will completely replace your current {{ project.gallery|length }} gallery photos.</p>
+                    <input type="file" name="gallery_images" accept="image/*" multiple class="w-full bg-white border border-gray-300 rounded-md px-4 py-2 text-sm">
+                </div>
+            </div>
+
+            <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 rounded-md transition mt-6">
+                Save Changes
+            </button>
+        </form>
+    </div>
+</body>
+</html>

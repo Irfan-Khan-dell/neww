@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}Oman's Premier Developer{% endblock %}
+{% block content %}
+    <header class="relative bg-cover bg-center h-[600px] flex items-center justify-center" style="background-image: url('https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?ixlib=rb-4.0.3&auto=format&fit=crop&w=2000&q=80');">
+        <div class="absolute inset-0 bg-black/40"></div>
+        
+        <div class="relative z-10 w-full max-w-5xl px-6 flex flex-col items-center mt-10">
+            <h1 class="text-4xl md:text-5xl text-white font-bold mb-8 text-center drop-shadow-lg">Discover Your Next Home Directly from the Developer</h1>
+            
+            <div class="bg-slate-900/70 backdrop-blur-md p-5 rounded-xl w-full shadow-2xl border border-white/10">
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-4">
+                    <select class="p-3.5 rounded-md border-0 bg-white text-gray-700 focus:ring-2 focus:ring-blue-500 outline-none">
+                        <option>Buy Off-Plan</option>
+                        <option>Ready to Move</option>
+                    </select>
+                    <div class="relative md:col-span-2">
+                        <input type="text" placeholder="Search by project name (e.g. Al Khoudh Heights)" class="w-full p-3.5 rounded-md border-0 text-gray-700 focus:ring-2 focus:ring-blue-500 outline-none pl-4">
+                        <i class="fa-solid fa-magnifying-glass absolute right-4 top-4 text-gray-400"></i>
+                    </div>
+                    <select class="p-3.5 rounded-md border-0 bg-white text-gray-700 focus:ring-2 focus:ring-blue-500 outline-none">
+                        <option>Property Type</option>
+                        <option>Villas</option>
+                        <option>Apartments</option>
+                        <option>Commercial</option>
+                    </select>
+                </div>
+                <div class="flex justify-end">
+                    <a href="/projects" class="bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 px-8 rounded-md transition text-center shadow-lg">
+                        View Active Projects <i class="fa-solid fa-arrow-right ml-2"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section class="bg-blue-600 text-white py-12">
+        <div class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
+            <div>
+                <div class="text-5xl font-extrabold mb-2">27+</div>
+                <div class="text-blue-100 uppercase tracking-wider text-sm font-semibold">Years Building Oman</div>
+            </div>
+            <div>
+                <div class="text-5xl font-extrabold mb-2">140+</div>
+                <div class="text-blue-100 uppercase tracking-wider text-sm font-semibold">Completed Developments</div>
+            </div>
+            <div>
+                <div class="text-5xl font-extrabold mb-2">3</div>
+                <div class="text-blue-100 uppercase tracking-wider text-sm font-semibold">Active Off-Plan Projects</div>
+            </div>
+        </div>
+    </section>
+{% endblock %}

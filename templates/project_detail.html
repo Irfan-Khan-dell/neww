@@ -1,0 +1,236 @@
+{% extends "base.html" %}
+
+{% block title %}{{ project.name }} Details | Seeb Developers{% endblock %}
+
+{% block content %}
+<div class="bg-gray-50 min-h-screen pb-16">
+    
+    <div class="max-w-6xl mx-auto px-4 pt-6">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 h-[400px] rounded-xl overflow-hidden shadow-sm">
+            <div class="md:col-span-2 relative h-full bg-slate-200 cursor-pointer" onclick="openLightbox(0)">
+                <img src="{{ project.image_url }}" alt="{{ project.name }} Main View" class="w-full h-full object-cover hover:opacity-95 transition">
+                <div class="absolute bottom-4 left-4 bg-slate-900/80 text-white px-4 py-2 rounded-md text-sm font-medium backdrop-blur-sm">
+                    <i class="fa-solid fa-location-dot mr-2"></i> Seeb, Muscat
+                </div>
+            </div>
+            
+            <div class="hidden md:grid grid-rows-2 gap-4 h-full">
+                {% if project.gallery|length >= 1 %}
+                    <div class="relative bg-slate-200 overflow-hidden cursor-pointer" onclick="openLightbox(1)">
+                        <img src="{{ project.gallery[0].url }}" class="w-full h-full object-cover hover:scale-105 transition duration-300">
+                    </div>
+                {% else %}
+                    <div class="bg-slate-200 flex items-center justify-center text-gray-400 italic text-sm">Interior View Coming Soon</div>
+                {% endif %}
+                
+                {% if project.gallery|length >= 2 %}
+                    <div class="relative bg-slate-200 overflow-hidden cursor-pointer" onclick="openLightbox(2)">
+                        <img src="{{ project.gallery[1].url }}" class="w-full h-full object-cover hover:scale-105 transition duration-300">
+                        <div class="absolute bottom-3 right-3 bg-slate-900/90 text-white text-xs font-bold px-3 py-1.5 rounded flex items-center gap-1.5">
+                            <i class="fa-solid fa-images"></i> +{{ project.gallery|length - 1 }} More
+                        </div>
+                    </div>
+                {% else %}
+                    <div class="bg-slate-200 flex items-center justify-center text-gray-400 italic text-sm">Blueprint View Coming Soon</div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <div class="max-w-6xl mx-auto px-4 mt-8 grid grid-cols-1 lg:grid-cols-3 gap-8">
+        
+        <div class="lg:col-span-2 space-y-8">
+            <div class="bg-white p-6 rounded-xl border border-gray-200 shadow-sm">
+                <div class="flex flex-col md:flex-row justify-between items-start md:items-center pb-6 border-b border-gray-100">
+                    <div>
+                        <span class="bg-blue-50 text-blue-700 font-bold px-3 py-1 rounded text-xs uppercase tracking-wide">{{ project.project_type }}</span>
+                        <h1 class="text-3xl font-extrabold text-slate-800 mt-2">{{ project.name }}</h1>
+                        <p class="text-gray-500 text-sm mt-1"><i class="fa-solid fa-location-dot mr-1"></i> Located directly in prime zone, Seeb, Muscat</p>
+                    </div>
+                    <div class="mt-4 md:mt-0 text-left md:text-right">
+                        <div class="text-blue-600 font-black text-2xl">{{ project.progress_percentage }}% Constructed</div>
+                        <div class="text-sm text-gray-500 font-medium mt-0.5">Estimated Handover: {{ project.completion_target }}</div>
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-6 py-6 border-b border-gray-100 text-slate-700 font-medium text-sm">
+                    <span class="flex items-center"><i class="fa-solid fa-bed text-blue-500 mr-2.5 text-lg"></i> 3 - 5 Bedrooms</span>
+                    <span class="flex items-center"><i class="fa-solid fa-bath text-blue-500 mr-2.5 text-lg"></i> 4 - 6 Bathrooms</span>
+                    <span class="flex items-center"><i class="fa-solid fa-ruler-combined text-blue-500 mr-2.5 text-lg"></i> 250 - 500 Sq. M. Layouts</span>
+                </div>
+
+                <div class="py-6">
+                    <h3 class="text-lg font-bold text-slate-800 mb-3">Project Overview</h3>
+                    <p class="text-gray-600 leading-relaxed text-sm md:text-base">
+                        Discover the perfect investment directly from the master developer. This exclusive complex features custom-crafted luxury residences designed for high-end modern Omani family living. Every unit features spacious majlis provisions, comprehensive shaded private parking layouts, premium architectural finishes, and structural optimization engineered to last generations.
+                    </p>
+                </div>
+            </div>
+
+            <div class="bg-white p-6 rounded-xl border border-gray-200 shadow-sm">
+                <h3 class="text-lg font-bold text-slate-800 mb-4">Development Profile Information</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-3.5 text-sm">
+                    <div class="flex justify-between py-2 border-b border-gray-100"><span class="text-gray-400">Project Name</span><span class="font-bold text-slate-800">{{ project.name }}</span></div>
+                    <div class="flex justify-between py-2 border-b border-gray-100"><span class="text-gray-400">Ownership Tier</span><span class="font-bold text-slate-800">Freehold / Off-Plan</span></div>
+                    <div class="flex justify-between py-2 border-b border-gray-100"><span class="text-gray-400">Structural Status</span><span class="font-bold text-blue-600">{{ project.progress_percentage }}% Completed</span></div>
+                    <div class="flex justify-between py-2 border-b border-gray-100"><span class="text-gray-400">Target Timeline</span><span class="font-bold text-slate-800">{{ project.completion_target }}</span></div>
+                </div>
+            </div>
+
+            {% if project.gallery %}
+            <div class="bg-white p-6 rounded-xl border border-gray-200 shadow-sm">
+                <h3 class="text-lg font-bold text-slate-800 mb-4">Property Gallery</h3>
+                
+                <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
+                    {% for image in project.gallery %}
+                    <div class="h-28 rounded-lg overflow-hidden border border-gray-200 shadow-inner group cursor-pointer" onclick="openLightbox({{ loop.index }})">
+                        <img src="{{ image.url }}" alt="Interior Blueprint Render" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+            {% endif %}
+        </div>
+
+        <div class="lg:col-span-1">
+            <div class="bg-white p-6 rounded-xl border border-gray-200 shadow-sm sticky top-24 space-y-6">
+                <div>
+                    <h4 class="text-sm font-bold text-gray-400 uppercase tracking-wider">Direct Developer Routing</h4>
+                    <p class="text-xs text-gray-500 mt-1">Connect instantly with our Seeb sales office desk</p>
+                </div>
+                
+                <div class="space-y-2.5">
+                    <a href="tel:+96890000000" class="w-full py-3 bg-blue-600 hover:bg-blue-700 text-white font-bold rounded-lg text-center block transition text-sm">
+                        <i class="fa-solid fa-phone mr-2"></i> Call Sales Desk
+                    </a>
+                    <a href="https://wa.me/96890000000" target="_blank" class="w-full py-3 bg-emerald-50 text-emerald-700 border border-emerald-200 hover:bg-emerald-100 font-bold rounded-lg text-center block transition text-sm">
+                        <i class="fa-brands fa-whatsapp text-lg mr-2 align-middle"></i> Chat via WhatsApp
+                    </a>
+                </div>
+
+                <div class="border-t border-gray-100 pt-4">
+                    <p class="text-xs text-center text-gray-400">Or register below to receive structural blueprint documents and complete payment schemas directly in your inbox.</p>
+                </div>
+                
+                <form action="/submit-lead" method="POST" class="space-y-3 pt-2">
+                    <input type="hidden" name="project_interest" value="{{ project.name }}">
+                    <input type="text" name="name" required placeholder="Your Full Name" class="w-full border border-gray-300 rounded-md px-3 py-2 text-sm focus:ring-2 focus:ring-blue-500 outline-none">
+                    <input type="tel" name="phone" required placeholder="Phone Number" class="w-full border border-gray-300 rounded-md px-3 py-2 text-sm focus:ring-2 focus:ring-blue-500 outline-none">
+                    <input type="email" name="email" required placeholder="Email Address" class="w-full border border-gray-300 rounded-md px-3 py-2 text-sm focus:ring-2 focus:ring-blue-500 outline-none">
+                    
+                    <button type="submit" class="w-full bg-slate-900 hover:bg-slate-800 text-white font-bold py-2.5 rounded-md transition text-xs uppercase tracking-wider">
+                        Request Digital Brochure
+                    </button>
+                </form>
+            </div>
+        </div>
+        
+    </div>
+</div>
+
+<div id="lightboxModal" class="fixed inset-0 bg-black/95 z-[100] hidden flex flex-col justify-between p-4 transition-all duration-300">
+    <div class="flex justify-between items-center text-white px-4 py-2 z-10">
+        <div id="lightboxCounter" class="text-sm font-semibold tracking-wider bg-black/40 px-3 py-1.5 rounded-md">1 / 1</div>
+        <button onclick="closeLightbox()" class="text-white/80 hover:text-white transition text-3xl focus:outline-none bg-black/40 w-12 h-12 flex items-center justify-center rounded-full">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+    </div>
+
+    <div class="relative flex-1 flex items-center justify-center p-4">
+        <button onclick="changeImage(-1)" class="absolute left-4 bg-black/40 text-white hover:bg-black/60 transition w-14 h-14 rounded-full flex items-center justify-center text-xl z-10 focus:outline-none">
+            <i class="fa-solid fa-chevron-left"></i>
+        </button>
+        
+        <img id="lightboxImg" src="" alt="Expanded View" class="max-w-full max-h-[75vh] object-contain rounded-lg shadow-2xl transition-transform duration-300 select-none">
+        
+        <button onclick="changeImage(1)" class="absolute right-4 bg-black/40 text-white hover:bg-black/60 transition w-14 h-14 rounded-full flex items-center justify-center text-xl z-10 focus:outline-none">
+            <i class="fa-solid fa-chevron-right"></i>
+        </button>
+    </div>
+
+    <div class="max-w-4xl mx-auto w-full overflow-x-auto pb-4 px-4 flex justify-start sm:justify-center gap-3 snap-x select-none">
+        <div class="lightbox-thumb-container h-16 w-24 shrink-0 rounded border-2 border-white overflow-hidden cursor-pointer snap-center" onclick="jumpToImage(0)">
+            <img src="{{ project.image_url }}" class="w-full h-full object-cover">
+        </div>
+        {% for image in project.gallery %}
+        <div class="lightbox-thumb-container h-16 w-24 shrink-0 rounded border border-transparent hover:border-white/50 overflow-hidden cursor-pointer snap-center" onclick="jumpToImage({{ loop.index }})">
+            <img src="{{ image.url }}" class="w-full h-full object-cover opacity-60 hover:opacity-100 transition">
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+<script>
+    // Package all listing image paths securely into a JavaScript Array
+    const imagesMatrix = [
+        "{{ project.image_url }}"
+        {% for image in project.gallery %}
+        , "{{ image.url }}"
+        {% endfor %}
+    ];
+    
+    let currentImageIndex = 0;
+
+    function openLightbox(index) {
+        currentImageIndex = index;
+        document.getElementById('lightboxModal').classList.remove('hidden');
+        document.body.classList.add('overflow-hidden'); // Lock body scroll background
+        syncLightboxState();
+    }
+
+    function closeLightbox() {
+        document.getElementById('lightboxModal').classList.add('hidden');
+        document.body.classList.remove('overflow-hidden'); // Restore layout scrolling
+    }
+
+    function changeImage(direction) {
+        currentImageIndex += direction;
+        // Infinite Loop scrolling boundaries logic
+        if (currentImageIndex >= imagesMatrix.length) currentImageIndex = 0;
+        if (currentImageIndex < 0) currentImageIndex = imagesMatrix.length - 1;
+        syncLightboxState();
+    }
+
+    function jumpToImage(index) {
+        currentImageIndex = index;
+        syncLightboxState();
+    }
+
+    function syncLightboxState() {
+        // Update main image frame path source mapping
+        const mainImageFrame = document.getElementById('lightboxImg');
+        mainImageFrame.src = imagesMatrix[currentImageIndex];
+        
+        // Counter synchronization text assignment layout
+        document.getElementById('lightboxCounter').innerText = `${currentImageIndex + 1} / ${imagesMatrix.length}`;
+        
+        // Active thumbnail border visualization tracking matrix
+        const containers = document.querySelectorAll('.lightbox-thumb-container');
+        containers.forEach((box, idx) => {
+            const thumbnailImage = box.querySelector('img');
+            if(idx === currentImageIndex) {
+                box.classList.remove('border-transparent', 'hover:border-white/50');
+                box.classList.add('border-blue-500');
+                thumbnailImage.classList.remove('opacity-60');
+                thumbnailImage.classList.add('opacity-100');
+                box.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+            } else {
+                box.classList.remove('border-blue-500');
+                box.classList.add('border-transparent', 'hover:border-white/50');
+                thumbnailImage.classList.remove('opacity-100');
+                thumbnailImage.classList.add('opacity-60');
+            }
+        });
+    }
+
+    // Keyboard Hotkey Interception Control Mapping Matrix
+    document.addEventListener('keydown', function(e) {
+        const modalElement = document.getElementById('lightboxModal');
+        if (!modalElement.classList.contains('hidden')) {
+            if (e.key === "Escape") closeLightbox();
+            if (e.key === "ArrowRight") changeImage(1);
+            if (e.key === "ArrowLeft") changeImage(-1);
+        }
+    });
+</script>
+{% endblock %}

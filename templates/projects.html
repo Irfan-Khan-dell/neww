@@ -1,0 +1,102 @@
+{% extends "base.html" %}
+
+{% block title %}Our Developments{% endblock %}
+
+{% block content %}
+    <div class="bg-gray-100 min-h-screen py-10">
+        <div class="max-w-5xl mx-auto px-4">
+            
+            <div class="flex justify-between items-end mb-8">
+                <div>
+                    <h1 class="text-3xl font-bold text-slate-800">Master Developments & Projects</h1>
+                    <p class="text-sm text-gray-500 mt-1">Showing {{ projects|length }} active off-plan and ready projects</p>
+                </div>
+            </div>
+
+            <div class="space-y-6">
+                {% for project in projects %}
+                <div class="bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden flex flex-col md:flex-row hover:shadow-md transition duration-300">
+                    
+                    <div class="relative md:w-2/5 h-64 md:h-auto group overflow-hidden">
+                        <a href="/projects/{{ project.id }}" class="block w-full h-full">
+                            <img src="{{ project.image_url }}" alt="{{ project.name }} Master Exterior" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                        </a>
+                        
+                        <div class="absolute top-3 left-3 bg-white/90 text-slate-800 px-2 py-1 rounded text-xs font-bold shadow-sm">
+                            <i class="fa-solid fa-camera mr-1"></i> {{ project.gallery|length + 1 }} Photos
+                        </div>
+                        <div class="absolute top-3 right-3 bg-blue-600 text-white px-3 py-1 rounded-full text-xs font-bold shadow-md">
+                            Direct from Developer
+                        </div>
+                        
+                        <div class="absolute bottom-3 left-0 right-0 flex justify-center space-x-1.5 opacity-0 group-hover:opacity-100 transition duration-300">
+                            <div class="w-2 h-2 bg-white rounded-full shadow"></div>
+                            <div class="w-2 h-2 bg-white/50 rounded-full shadow"></div>
+                            <div class="w-2 h-2 bg-white/50 rounded-full shadow"></div>
+                        </div>
+                    </div>
+
+                    <div class="p-6 md:w-3/5 flex flex-col justify-between">
+                        <div>
+                            <div class="flex justify-between items-start gap-4 mb-2">
+                                <h2 class="text-2xl font-bold text-slate-800 hover:text-blue-600 transition">
+                                    <a href="/projects/{{ project.id }}">{{ project.name }}</a>
+                                </h2>
+                                <div class="text-right shrink-0">
+                                    <div class="text-blue-600 font-bold text-lg">{{ project.progress_percentage }}% Built</div>
+                                    <div class="text-xs text-gray-500 font-medium">Target: {{ project.completion_target }}</div>
+                                </div>
+                            </div>
+                            
+                            <p class="text-gray-500 text-sm mb-4">
+                                <i class="fa-solid fa-location-dot text-gray-400 mr-1"></i> Seeb, Muscat
+                            </p>
+
+                            <div class="flex items-center space-x-6 text-slate-700 font-medium text-sm mb-4 pb-4 border-b border-gray-100">
+                                <span class="bg-blue-50 text-blue-700 font-bold px-2.5 py-1 rounded text-xs tracking-wide uppercase">{{ project.project_type }}</span>
+                                <span class="flex items-center"><i class="fa-solid fa-bed text-gray-400 mr-2 text-lg"></i> Multi-Bed Units</span>
+                                <span class="flex items-center"><i class="fa-solid fa-ruler-combined text-gray-400 mr-2 text-lg"></i> Premium Layouts</span>
+                            </div>
+
+                            <div class="flex space-x-3 mb-6">
+                                <div class="bg-gray-50 border border-gray-100 rounded flex flex-col items-center justify-center p-2 w-24">
+                                    <i class="fa-solid fa-door-open text-gray-500 mb-1"></i>
+                                    <span class="text-[10px] text-gray-500 font-semibold uppercase tracking-wider">Maids Room</span>
+                                </div>
+                                <div class="bg-gray-50 border border-gray-100 rounded flex flex-col items-center justify-center p-2 w-24">
+                                    <i class="fa-solid fa-car text-gray-500 mb-1"></i>
+                                    <span class="text-[10px] text-gray-500 font-semibold uppercase tracking-wider">Covered Park</span>
+                                </div>
+                                <div class="bg-gray-50 border border-gray-100 rounded flex flex-col items-center justify-center p-2 w-24">
+                                    <i class="fa-solid fa-shirt text-gray-500 mb-1"></i>
+                                    <span class="text-[10px] text-gray-500 font-semibold uppercase tracking-wider">Walk-In Closet</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-3 gap-2.5 mt-auto">
+                            <a href="/projects/{{ project.id }}" class="text-center py-2.5 px-2 border border-blue-600 text-blue-700 rounded bg-white hover:bg-blue-50 transition font-bold text-xs md:text-sm shadow-sm">
+                                <i class="fa-regular fa-envelope mr-1"></i> Register
+                            </a>
+                            <a href="tel:+96890000000" class="text-center py-2.5 px-2 border border-blue-600 text-blue-700 rounded bg-white hover:bg-blue-50 transition font-bold text-xs md:text-sm shadow-sm">
+                                <i class="fa-solid fa-phone mr-1"></i> Call Sales
+                            </a>
+                            <a href="https://wa.me/96890000000" target="_blank" class="text-center py-2.5 px-2 bg-emerald-50 text-emerald-800 border border-emerald-200 hover:bg-emerald-100 transition font-bold text-xs md:text-sm flex justify-center items-center shadow-sm">
+                                <i class="fa-brands fa-whatsapp text-green-500 text-lg mr-1 md:mr-1.5"></i> WhatsApp
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                
+                {% else %}
+                <div class="text-center py-20 bg-white rounded-lg border border-gray-200 shadow-sm">
+                    <i class="fa-solid fa-building text-4xl text-gray-300 mb-3"></i>
+                    <h3 class="text-xl font-bold text-slate-700">No active developments found</h3>
+                    <p class="text-gray-500 mt-1">Check back soon for upcoming corporate off-plan launches.</p>
+                </div>
+                {% endfor %}
+            </div>
+            
+        </div>
+    </div>
+{% endblock %}
